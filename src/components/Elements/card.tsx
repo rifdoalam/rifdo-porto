@@ -21,7 +21,7 @@ const Card = (props: ListCardProps) => {
           <h6 className="font-bold mb-2">{data?.name}</h6>
           <div>
             <p className={`line-clamp ${isExpanded ? "line-clamp-none" : `line-clamp-2`} text-[12px]`}>{data?.description}</p>
-            <button className="text-[12px] text-blue-500" onClick={() => setIsExpanded(!isExpanded)}>
+            <button className="text-[12px] text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setIsExpanded(!isExpanded)}>
               {isExpanded ? "Show less" : "Show more"}
             </button>
           </div>
@@ -29,20 +29,20 @@ const Card = (props: ListCardProps) => {
         <div className="grid grid-cols-4 gap-2 mb-3">
           {data.technologies.map((technology, index) =>
             index <= 2 ? (
-              <div key={index} className="px-3 bg-[#F5F7F8] text-[12px] font-bold rounded text-center line-clamp-1">
+              <div key={index} className="px-3 bg-muted text-muted-foreground text-[12px] font-bold rounded text-center line-clamp-1">
                 <span>{technology}</span>
               </div>
             ) : null
           )}
           {data.technologies.length > 4 && (
             <Popover>
-              <PopoverTrigger className="px-3 bg-[#F5F7F8] text-center text-[12px] font-bold rounded hover:bg-slate-500 ">
+              <PopoverTrigger className="px-3 bg-muted text-muted-foreground text-center text-[12px] font-bold rounded hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 +{data.technologies.length - 3}
               </PopoverTrigger>
               <PopoverContent>
                 <div className="grid grid-cols-3 gap-2 mb-3">
                   {data.technologies.map((technology, index) => (
-                    <div key={index} className="px-3 py-2 bg-[#F5F7F8] text-[10px] text-center font-bold rounded">
+                    <div key={index} className="px-3 py-2 bg-muted text-muted-foreground text-[10px] text-center font-bold rounded">
                       <span>{technology}</span>
                     </div>
                   ))}

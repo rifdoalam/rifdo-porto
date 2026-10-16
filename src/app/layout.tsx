@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import ThemeToggle from "@/components/Elements/theme-toggle";
 import "./globals.css";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
@@ -14,8 +15,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={montserrat.className}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { const theme = localStorage.getItem("theme"); if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark"); } catch {}`,
+          }}
+        />
+      </head>
+      <body className={montserrat.className}>
+        {children}
+        <ThemeToggle />
+      </body>
     </html>
   );
 }

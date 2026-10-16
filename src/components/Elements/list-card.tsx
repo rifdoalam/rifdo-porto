@@ -9,7 +9,11 @@ const ListCard = (props: ListCardProps) => {
     <>
       <div className="w-full flex gap-4 border p-4 rounded-[12px]">
         <div className="w-20 h-20 rounded border overflow-hidden flex justify-center items-center ">
-          <Image src={`/${data?.image}`} className="object-cover" width={100} height={100} alt="" />
+          {data?.image ? (
+            <Image src={`/${data.image}`} className="object-cover" width={100} height={100} alt="" />
+          ) : (
+            <span className="text-2xl font-bold text-muted-foreground">{data?.company?.[0]}</span>
+          )}
         </div>
         <div className="">
           <div>
